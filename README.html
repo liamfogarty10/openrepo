@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FX News Trader - Professional Documentation</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #222; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+    .header { text-align: center; color: white; padding: 60px 0; margin-bottom: 40px; background: rgba(0,0,0,0.1); border-radius: 20px; }
+    .header h1 { font-size: 3.5em; font-weight: 300; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+    .header .subtitle { font-size: 1.4em; opacity: 0.9; font-weight: 300; }
+    .header .version { margin-top: 20px; font-size: 1em; opacity: 0.8; }
+    .section { background: white; margin: 30px 0; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+    .section h2 { color: #2c3e50; font-size: 2.2em; margin-bottom: 30px; position: relative; padding-left: 20px; }
+    .section h2:before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 2px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin: 25px 0; }
+    .feature-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 15px; text-align: center; transition: transform 0.3s ease; }
+    .feature-icon { font-size: 3em; margin-bottom: 15px; opacity: 0.9; }
+    .feature-title { font-size: 1.3em; font-weight: bold; margin-bottom: 10px; }
+    .feature-desc { opacity: 0.9; line-height: 1.5; }
+    .architecture-diagram, .flow-diagram { background: #f8f9fa; padding: 30px; border-radius: 15px; margin: 30px 0; border: 2px solid #e9ecef; font-family: 'Courier New', monospace; }
+    .architecture-diagram pre { font-size: 1.1em; line-height: 1.5; }
+    .config-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 25px; margin: 25px 0; }
+    .config-card { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 12px; padding: 25px; }
+    .config-name { font-weight: bold; color: #2c3e50; font-family: 'Courier New', monospace; }
+    .config-desc { color: #7f8c8d; font-size: 0.95em; margin-top: 5px; }
+    .config-default { color: #27ae60; font-family: 'Courier New', monospace; font-size: 0.9em; margin-top: 5px; }
+    .info-box { background: #d4edda; color: #155724; padding: 20px; border-radius: 10px; border-left: 5px solid #28a745; margin: 20px 0; }
+    .risk-box { background: #f8d7da; color: #721c24; padding: 20px; border-radius: 10px; border-left: 5px solid #dc3545; margin: 20px 0; }
+    .scroll-top { position: fixed; bottom: 30px; right: 30px; background: #3498db; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: background-color 0.3s ease; }
+    .scroll-top:hover { background: #2980b9; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🏆 FX News Trader</h1>
+      <div class="subtitle">Advanced Multi-Tier Algorithmic Trading Platform</div>
+      <div class="version">AI-Powered EUR/USD Trading System with Pattern Recognition</div>
+      <div style="margin-top:20px;font-size:1.1em;opacity:0.85;">
+        <b>Status:</b> <span style="color:#27ae60;">Production Ready</span> &mdash; <b>Last Verified:</b> August 2025
+      </div>
+    </div>
+
+    <div class="info-box">
+      <h4>🆕 Recent Improvements (August 2025)</h4>
+      <ul>
+        <li><b>Database Stability:</b> All critical insertion issues resolved (RSS & candle data fully operational)</li>
+        <li><b>H4 Candle Data:</b> Populated and available for technical analysis</li>
+        <li><b>Time Window:</b> 2-hour news processing window now correctly applied and displayed</li>
+        <li><b>System Health:</b> 120-second live test passed, all 8 subsystems verified</li>
+        <li><b>Notifications</b> Push notifications added to phone</li>
+      </ul>
+    </div>
+
+        <div class="info-box">
+      <h4>🆕 Future additions and fixes needed</h4>
+      <ul>
+        <li><b>Expand currency pairs</b> Should be fairly easy as it was designed to cope with this, need faster DB though?</li>
+        <li><b>Backtesting</b> Backtesting needs a lot of work, uses random data now to test process, but needs real life data</li>
+        <li><b>Fusion mode</b> it can trade either on technical signals, news or both (fusion), give more weight to technical?</li>
+        <li><b>RSS/Twitter/Other</b> Expand current RSS feeds - add more general news sources and on-board twitter API (its ready)</li>
+      </ul>
+    </div>
+
+    <div class="section">
+  <h2>🔗 Signal Fusion & Technical-Only Trades</h2>
+  <p>
+    <b>FX News Trader</b> uses a flexible signal fusion engine to intelligently combine AI news and technical analysis. The
+system supports trading on strong technical signals alone, even in fusion mode, with configurable weights and thresholds to
+fine-tune behavior.
+  </p>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">⚖️</div>
+      <div class="feature-title">Configurable Fusion</div>
+      <div class="feature-desc">
+        Combine news and technical signals using adjustable weights and minimum strength thresholds.
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📈</div>
+      <div class="feature-title">Technical-Only Trades</div>
+      <div class="feature-desc">
+        Strong technical signals can trigger trades even without news, if their adjusted strength exceeds the fusion
+threshold.
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔧</div>
+      <div class="feature-title">Fine-Tuned Control</div>
+      <div class="feature-desc">
+        <b>TECHNICAL_SIGNAL_WEIGHT</b> and <b>MIN_FUSION_STRENGTH</b> let you control how easily technical-only signals can
+result in trades.
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🧠</div>
+      <div class="feature-title">Smart Prioritization</div>
+      <div class="feature-desc">
+        Fused signals (news + technical) are always preferred, but strong standalone signals are still considered.
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <div class="feature-title">Risk-Aware Filtering</div>
+      <div class="feature-desc">
+        Only signals above the minimum strength threshold are eligible for trading, ensuring quality and risk control.
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚙️</div>
+      <div class="feature-title">Fully Customizable</div>
+      <div class="feature-desc">
+        Adjust fusion logic to favor news, technicals, or require both, matching your trading philosophy.
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="section">
+      <h2>🚀 System Overview</h2>
+      <p><b>FX News Trader</b> is a professional, modular, and fully automated trading platform for EUR/USD, combining real-time AI news analysis, advanced technical pattern recognition, and robust risk management. Designed for OANDA demo accounts, it is ideal for quant researchers, algo traders, and advanced students seeking a production-grade, extensible system.</p>
+      <div class="feature-grid">
+        <div class="feature-card"><div class="feature-icon">🤖</div><div class="feature-title">AI News Analysis</div><div class="feature-desc">GPT-4 powered, real-time news scoring and direction</div></div>
+        <div class="feature-card"><div class="feature-icon">📊</div><div class="feature-title">Pattern Recognition</div><div class="feature-desc">30+ candlestick, chart, and indicator patterns</div></div>
+        <div class="feature-card"><div class="feature-icon">🔗</div><div class="feature-title">Signal Fusion</div><div class="feature-desc">Intelligent combination of news and technical signals</div></div>
+        <div class="feature-card"><div class="feature-icon">🛡️</div><div class="feature-title">Risk Management</div><div class="feature-desc">Multi-tier controls, circuit breakers, and exposure limits</div></div>
+        <div class="feature-card"><div class="feature-icon">📱</div><div class="feature-title">Push Notifications</div><div class="feature-desc">Real-time mobile alerts for all trade events</div></div>
+        <div class="feature-card"><div class="feature-icon">🎛️</div><div class="feature-title">Live Dashboard</div><div class="feature-desc">Professional web interface with real-time monitoring</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🏗️ Architecture & Data Flow</h2>
+      <div class="architecture-diagram">
+        <pre>
++-------------------+      +-------------------+      +-------------------+      +-------------------+      +-------------------+
+|  Data Ingestion   | ---> |  AI & Technical   | ---> |  Signal Fusion &  | ---> |   Trade Execution  | ---> |   Monitoring &    |
+| (RSS, Econ, Price)|      |   Analysis        |      |   Risk Validation |      |  (OANDA, Sync)    |      |   Dashboard/Notif |
++-------------------+      +-------------------+      +-------------------+      +-------------------+      +-------------------+
+        </pre>
+      </div>
+      <ul>
+        <li><b>Data Ingestion:</b> RSS, economic calendar, Twitter, and OANDA price feeds</li>
+        <li><b>AI & Technical Analysis:</b> GPT-4 news scoring, pattern recognition, indicator analysis</li>
+        <li><b>Signal Fusion & Risk Validation:</b> Combines signals, applies filters, manages risk</li>
+        <li><b>Trade Execution:</b> OANDA API, order management, active trade monitoring</li>
+        <li><b>Monitoring & Analytics:</b> Web dashboard, push notifications, system health</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>🧩 Subsystems & Data Flow</h2>
+      <div class="feature-grid">
+        <div class="feature-card"><div class="feature-icon">📰</div><div class="feature-title">ingest/</div><div class="feature-desc">News, RSS, Twitter, and economic calendar ingestion</div></div>
+        <div class="feature-card"><div class="feature-icon">💡</div><div class="feature-title">ai/</div><div class="feature-desc">OpenAI GPT-4 integration and prompt management</div></div>
+        <div class="feature-card"><div class="feature-icon">🔬</div><div class="feature-title">backtest/</div><div class="feature-desc">Backtesting, metrics, and replay engine</div></div>
+        <div class="feature-card"><div class="feature-icon">💸</div><div class="feature-title">execution/</div><div class="feature-desc">OANDA API, price client, trade sync, and account management</div></div>
+        <div class="feature-card"><div class="feature-icon">📈</div><div class="feature-title">strategy/</div><div class="feature-desc">Signal engine, risk manager, fusion, and exit analyzer</div></div>
+        <div class="feature-card"><div class="feature-icon">🛡️</div><div class="feature-title">validator/</div><div class="feature-desc">Signal validation, price checks, and technical filters</div></div>
+        <div class="feature-card"><div class="feature-icon">🗄️</div><div class="feature-title">db/</div><div class="feature-desc">SQLAlchemy ORM models and session management</div></div>
+        <div class="feature-card"><div class="feature-icon">📊</div><div class="feature-title">monitoring/</div><div class="feature-desc">Web dashboard, system health, and analytics</div></div>
+      </div>
+      <div class="flow-diagram" style="margin-top:30px;">
+        ingest → ai/backtest/strategy/validator → execution → db → monitoring
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>⚙️ Configuration Reference</h2>
+      <p>All configuration is managed via <b>config.py</b> and <b>.env</b> variables. Below is a complete, up-to-date reference:</p>
+      <div class="config-grid">
+        <div class="config-card">
+          <h4>API Keys & Accounts</h4>
+          <div class="config-item"><div class="config-name">OANDA_API_KEY</div><div class="config-desc">OANDA demo account API key</div><div class="config-default">Required</div></div>
+          <div class="config-item"><div class="config-name">OANDA_ACCOUNT_ID</div><div class="config-desc">OANDA demo account ID</div><div class="config-default">Required</div></div>
+          <div class="config-item"><div class="config-name">OANDA_ENVIRONMENT</div><div class="config-desc">practice or live</div><div class="config-default">practice</div></div>
+          <div class="config-item"><div class="config-name">OPENAI_API_KEY</div><div class="config-desc">OpenAI API key for GPT-4</div><div class="config-default">Required</div></div>
+          <div class="config-item"><div class="config-name">OPENAI_MODEL</div><div class="config-desc">OpenAI model</div><div class="config-default">gpt-4</div></div>
+        </div>
+        <div class="config-card">
+          <h4>Trading & Risk</h4>
+          <div class="config-item"><div class="config-name">CURRENCY_PAIR</div><div class="config-desc">Trading pair</div><div class="config-default">EUR_USD</div></div>
+          <div class="config-item"><div class="config-name">MAX_RISK_PER_TRADE</div><div class="config-desc">Max risk per trade</div><div class="config-default">0.0025 (0.25%)</div></div>
+          <div class="config-item"><div class="config-name">DAILY_EXPOSURE_CAP</div><div class="config-desc">Max daily exposure</div><div class="config-default">0.06 (6%)</div></div>
+          <div class="config-item"><div class="config-name">MAX_CONSECUTIVE_LOSSES</div><div class="config-desc">Circuit breaker</div><div class="config-default">5</div></div>
+          <div class="config-item"><div class="config-name">MAX_DRAWDOWN_THRESHOLD</div><div class="config-desc">Max drawdown</div><div class="config-default">0.10 (10%)</div></div>
+        </div>
+        <div class="config-card">
+          <h4>Technical Analysis</h4>
+          <div class="config-item"><div class="config-name">TECHNICAL_ANALYSIS_ENABLED</div><div class="config-desc">Enable technical analysis</div><div class="config-default">True</div></div>
+          <div class="config-item"><div class="config-name">TECHNICAL_SIGNAL_THRESHOLD</div><div class="config-desc">Min pattern strength</div><div class="config-default">0.6</div></div>
+          <div class="config-item"><div class="config-name">TECHNICAL_TIMEFRAMES</div><div class="config-desc">Timeframes</div><div class="config-default">["M5","M15","H1","H4"]</div></div>
+          <div class="config-item"><div class="config-name">PRICE_DATA_LOOKBACK</div><div class="config-desc">Candles for analysis</div><div class="config-default">200</div></div>
+        </div>
+        <div class="config-card">
+          <h4>AI & News</h4>
+          <div class="config-item"><div class="config-name">AI_IMPACT_THRESHOLD</div><div class="config-desc">Min news impact</div><div class="config-default">0.6</div></div>
+          <div class="config-item"><div class="config-name">AI_CONFIDENCE_THRESHOLD</div><div class="config-desc">Min AI confidence</div><div class="config-default">0.7</div></div>
+          <div class="config-item"><div class="config-name">NEWS_PROCESSING_WINDOW_MINUTES</div><div class="config-desc">News window (minutes)</div><div class="config-default">120</div></div>
+          <div class="config-item"><div class="config-name">CONTENT_SIMILARITY_WINDOW_MINUTES</div><div class="config-desc">Deduplication window</div><div class="config-default">60</div></div>
+        </div>
+        <div class="config-card">
+          <h4>Execution & Monitoring</h4>
+          <div class="config-item"><div class="config-name">RSS_POLL_INTERVAL</div><div class="config-desc">RSS polling interval (s)</div><div class="config-default">60</div></div>
+          <div class="config-item"><div class="config-name">PRICE_UPDATE_INTERVAL</div><div class="config-desc">Price update interval (s)</div><div class="config-default">10</div></div>
+          <div class="config-item"><div class="config-name">DASHBOARD_UPDATE_INTERVAL</div><div class="config-desc">Dashboard refresh (s)</div><div class="config-default">5</div></div>
+          <div class="config-item"><div class="config-name">WEB_DASHBOARD_PORT</div><div class="config-desc">Dashboard port</div><div class="config-default">5505</div></div>
+        </div>
+      </div>
+      <div style="margin-top:20px;font-size:0.95em;color:#888;">For a full list, see <b>config.py</b> and <b>.env.example</b> in the repository.</div>
+    </div>
+
+    <div class="section">
+      <h2>🔄 Signal Processing Pipeline</h2>
+      <ol>
+        <li><b>Data Ingestion:</b> RSS, economic calendar, Twitter, and OANDA price feeds are polled and deduplicated.</li>
+        <li><b>AI News Analysis:</b> Each news event is scored for impact, direction, and confidence using GPT-4.</li>
+        <li><b>Technical Analysis:</b> Candlestick, chart, and indicator patterns are detected across all timeframes.</li>
+        <li><b>Signal Fusion:</b> News and technical signals are combined using intelligent weighting and time alignment.</li>
+        <li><b>Risk Validation:</b> Position sizing, exposure caps, and circuit breakers are applied.</li>
+        <li><b>Trade Execution:</b> Orders are placed and managed via OANDA API, with active monitoring and dynamic exits.</li>
+        <li><b>Monitoring:</b> All actions are logged, visualized on the dashboard, and sent as push notifications.</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>🛡️ Risk Management</h2>
+      <ul>
+        <li><b>Position Sizing:</b> Dynamic, confidence- and volatility-adjusted sizing (default 0.25% risk per trade)</li>
+        <li><b>Exposure Caps:</b> Daily, per-signal-type, and correlation-based limits</li>
+        <li><b>Circuit Breakers:</b> Stops trading after 5 consecutive losses or 10% drawdown</li>
+        <li><b>Time-Based Controls:</b> Weekend close, max trade duration, news event pause</li>
+        <li><b>Advanced Exits:</b> ATR-based trailing stops, partial exits, breakeven moves</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>📊 Monitoring & Analytics</h2>
+      <ul>
+        <li><b>Web Dashboard:</b> Real-time account, trade, and signal metrics at <b>http://localhost:5505</b></li>
+        <li><b>Push Notifications:</b> Mobile alerts for all trade events via ntfy.sh</li>
+        <li><b>Performance Analytics:</b> Win rate, profit factor, Sharpe ratio, drawdown, and more</li>
+        <li><b>System Health:</b> All subsystems monitored and logged</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>🛠️ Installation & Setup</h2>
+      <ol>
+        <li>Clone the repository and create a Python venv</li>
+        <li>Install dependencies: <code>pip install -r requirements.txt</code></li>
+        <li>Copy <b>.env.example</b> to <b>.env</b> and fill in your API keys</li>
+        <li>Initialize the database: <code>python -c "from db.models import init_database; init_database()"</code></li>
+        <li>Test system: <code>python test_oanda_connection.py</code></li>
+        <li>Run: <code>python main.py</code></li>
+      </ol>
+    </div>
+
+    <!-- STRATEGY VARIABLES SECTION (from original documentation) -->
+    <div class="section" id="strategy-variables">
+      <h2>⚙️ Strategy Variables Reference</h2>
+      <p>This section details all strategy-related variables from <b>config.py</b>, what they control, and the impact of changing them.</p>
+      <table class="dir-table">
+        <tr><th>Variable</th><th>Type</th><th>Default</th><th>Description</th><th>Impact of Change</th></tr>
+        <tr><td>MAX_RISK_PER_TRADE</td><td>float</td><td>0.0025</td><td>Maximum risk per trade (fraction of balance, e.g. 0.25%)</td><td>Increasing allows larger trades (higher profit/loss swings); decreasing makes system more conservative.</td></tr>
+        <tr><td>DAILY_EXPOSURE_CAP</td><td>float</td><td>0.06</td><td>Maximum total daily risk exposure (fraction of balance, e.g. 6%)</td><td>Higher value allows more open trades per day; lower value limits risk and trade frequency.</td></tr>
+        <tr><td>MAX_CONSECUTIVE_LOSSES</td><td>int</td><td>5</td><td>Number of consecutive losses before circuit breaker halts trading</td><td>Lowering increases safety but may halt trading too soon; raising increases risk of drawdown.</td></tr>
+        <tr><td>MAX_DRAWDOWN_THRESHOLD</td><td>float</td><td>0.10</td><td>Maximum drawdown allowed before trading halts (fraction, e.g. 10%)</td><td>Lowering increases protection; raising allows deeper losses before stopping.</td></tr>
+        <tr><td>AI_IMPACT_THRESHOLD</td><td>float</td><td>0.6</td><td>Minimum news impact score for AI signals</td><td>Raising makes news signals rarer but higher quality; lowering increases signal frequency but may reduce quality.</td></tr>
+        <tr><td>AI_CONFIDENCE_THRESHOLD</td><td>float</td><td>0.7</td><td>Minimum AI confidence for news signals</td><td>Higher value means only strong/confident news signals are traded.</td></tr>
+        <tr><td>TECHNICAL_SIGNAL_THRESHOLD</td><td>float</td><td>0.6</td><td>Minimum pattern strength for technical signals</td><td>Higher value means only strong technical patterns are traded; lower value increases signal frequency but may reduce quality.</td></tr>
+        <tr><td>TECHNICAL_ANALYSIS_ENABLED</td><td>bool</td><td>True</td><td>Enable/disable technical pattern trading</td><td>Disabling means only news-based signals are traded.</td></tr>
+        <tr><td>TECHNICAL_TIMEFRAMES</td><td>list[str]</td><td>["M5","M15","H1","H4"]</td><td>Timeframes for technical analysis</td><td>Adding more timeframes increases pattern detection and confirmation; removing reduces analysis depth.</td></tr>
+        <tr><td>PRICE_DATA_LOOKBACK</td><td>int</td><td>200</td><td>Number of candles to use for technical analysis</td><td>Increasing gives more historical context but uses more memory/CPU.</td></tr>
+        <tr><td>MOMENTUM_THRESHOLD</td><td>float</td><td>0.3</td><td>Minimum momentum z-score for valid signals</td><td>Higher value requires stronger momentum for trades; lower value allows more signals but may increase noise.</td></tr>
+        <tr><td>VOLATILITY_THRESHOLD</td><td>float</td><td>0.3</td><td>Minimum volatility factor for valid signals</td><td>Higher value requires more volatility for trades; lower value allows more signals in quiet markets.</td></tr>
+        <tr><td>ENABLE_SIGNAL_FUSION</td><td>bool</td><td>True</td><td>Enable/disable fusion of news and technical signals</td><td>Disabling means news and technical signals are traded independently.</td></tr>
+        <tr><td>NEWS_SIGNAL_WEIGHT</td><td>float</td><td>0.4</td><td>Weight of news signal in fusion</td><td>Increasing gives more influence to news in fused signals.</td></tr>
+        <tr><td>TECHNICAL_SIGNAL_WEIGHT</td><td>float</td><td>0.4</td><td>Weight of technical signal in fusion</td><td>Increasing gives more influence to technicals in fused signals.</td></tr>
+        <tr><td>CONFIRMATION_BONUS_WEIGHT</td><td>float</td><td>0.2</td><td>Bonus weight for aligned signals in fusion</td><td>Higher value increases position size when both signals agree.</td></tr>
+        <tr><td>MIN_FUSION_STRENGTH</td><td>float</td><td>0.7</td><td>Minimum combined strength for fused signals</td><td>Higher value means only strong fused signals are traded.</td></tr>
+        <tr><td>TRAILING_STOP_ENABLED</td><td>bool</td><td>True</td><td>Enable/disable trailing stop loss</td><td>Disabling means only fixed stop loss is used.</td></tr>
+        <tr><td>TRAILING_STOP_ATR_MULTIPLIER</td><td>float</td><td>2.0</td><td>ATR multiplier for trailing stop distance</td><td>Higher value gives wider trailing stops (less likely to be hit); lower value tightens stops.</td></tr>
+        <tr><td>PARTIAL_EXITS_ENABLED</td><td>bool</td><td>True</td><td>Enable/disable partial position exits</td><td>Disabling means positions are closed all at once.</td></tr>
+        <tr><td>WEEKEND_CLOSE_ENABLED</td><td>bool</td><td>True</td><td>Enable/disable auto-close before weekends</td><td>Disabling may leave trades open over weekends (higher risk).</td></tr>
+        <tr><td>MAX_TRADE_DURATION_HOURS</td><td>int</td><td>48</td><td>Maximum hours a trade can remain open</td><td>Lower value forces quicker exits; higher value allows longer trades.</td></tr>
+      </table>
+      <p>For a full list, see <code>config.py</code> in the repository.</p>
+    </div>
+
+    <!-- TECHNICAL SIGNALS SECTION (from original documentation) -->
+    <div class="section" id="technical-signals">
+      <h2>📈 Technical Signals & Indicators</h2>
+      <p>This section details all technical signals and indicators used by the system, what they measure, and how they are used.</p>
+      <table class="signal-table">
+        <tr><th>Signal/Indicator</th><th>Description</th><th>How It's Used</th></tr>
+        <tr><td>EMA (Exponential Moving Average)</td><td>Tracks average price over a period, giving more weight to recent prices.</td><td>Trend direction, crossovers for entry/exit signals.</td></tr>
+        <tr><td>RSI (Relative Strength Index)</td><td>Momentum oscillator measuring speed and change of price movements (0-100).</td><td>Detects overbought/oversold conditions, divergence, and momentum confirmation.</td></tr>
+        <tr><td>Bollinger Bands</td><td>Volatility bands placed above/below a moving average.</td><td>Detects volatility squeezes, breakouts, and mean reversion setups.</td></tr>
+        <tr><td>ADX (Average Directional Index)</td><td>Measures trend strength (not direction).</td><td>Confirms strong trends; filters out weak/no-trend periods.</td></tr>
+        <tr><td>ATR (Average True Range)</td><td>Measures market volatility.</td><td>Sets stop loss, trailing stop, and position sizing.</td></tr>
+        <tr><td>MACD (Moving Average Convergence Divergence)</td><td>Trend-following momentum indicator using EMAs.</td><td>Detects trend changes, momentum shifts, and crossovers.</td></tr>
+        <tr><td>Stochastic Oscillator</td><td>Momentum indicator comparing closing price to price range over a period.</td><td>Identifies overbought/oversold conditions and reversals.</td></tr>
+        <tr><td>Candlestick Patterns</td><td>Single/multi-candle formations (e.g., doji, hammer, engulfing, morning star).</td><td>Detects reversals, continuations, and market sentiment shifts.</td></tr>
+        <tr><td>Chart Patterns</td><td>Geometric price formations (e.g., head & shoulders, triangles, flags).</td><td>Identifies breakouts, reversals, and trend continuations.</td></tr>
+        <tr><td>Volatility Patterns</td><td>Patterns based on volatility expansion/contraction (e.g., Bollinger squeeze, ATR expansion).</td><td>Detects breakout opportunities and adjusts risk.</td></tr>
+        <tr><td>Momentum Patterns</td><td>Patterns based on momentum indicators (e.g., RSI divergence, momentum breakout).</td><td>Confirms trend strength, identifies exhaustion or reversal points.</td></tr>
+        <tr><td>Support/Resistance</td><td>Key price levels where price tends to reverse or stall.</td><td>Entry/exit triggers, stop loss/take profit placement, and signal validation.</td></tr>
+        <tr><td>Risk/Reward Ratio</td><td>Compares potential profit to potential loss for a trade.</td><td>Filters out trades with poor risk/reward profiles.</td></tr>
+        <tr><td>Correlation Check</td><td>Measures correlation between signals/trades.</td><td>Limits exposure to correlated trades/signals.</td></tr>
+      </table>
+      <p>For more details, see <code>technical/indicators.py</code>, <code>technical/candlestick_patterns.py</code>, and <code>technical/chart_patterns.py</code>.</p>
+    </div>
+
+
+    <div class="section" style="text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+      <h2 style="color: white;">🎯 Ready to Start Trading?</h2>
+      <p style="font-size: 1.2em; margin: 20px 0;">Follow the installation guide above to get started with your FX News Trader system.</p>
+      <div style="margin: 30px 0;">
+        <strong>Dashboard URL:</strong> http://localhost:5505<br>
+        <strong>Mobile Notifications:</strong> ntfy.sh/forex_liam<br>
+        <strong>System Status:</strong> ✅ Production Ready
+      </div>
+    </div>
+    <div class="scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</div>
+  </div>
+</body>
+</html>
